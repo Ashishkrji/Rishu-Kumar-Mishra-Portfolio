@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishu Kumar Mishra | MBA Student & Finance/Marketing Specialist</title>
+    <meta name="description"
+        content="Personal portfolio of Rishu Kumar Mishra, MBA student specializing in Finance and Marketing. Skilled in financial accounting, marketing management, and business analytics.">
+    <meta name="author" content="Rishu Kumar Mishra">
+    <meta name="keywords"
+        content="Rishu Kumar Mishra, MBA, Finance, Marketing, Begusarai, Bihar, Portfolio, Financial Analysis, Business Analytics, CT Group of Institutions">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="Profile-image.jpeg">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e', /* Accent Color */
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        }
+                    },
+                    backgroundImage: {
+                        'teal-gradient': 'linear-gradient(90deg, #0f766e, #06b6d4, #0f766e)',
+                        'hero-gradient': 'linear-gradient(135deg, #e6fffa 0%, #ccfbf1 50%, #f0fdfa 100%)',
+                    },
+                    backgroundSize: {
+                        '200': '200% auto',
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 3s ease infinite',
+                        'pulse-ring': 'pulse-ring 2s infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' }
+                        },
+                        'pulse-ring': {
+                            '0%': { transform: 'scale(1)', opacity: '0.4' },
+                            '100%': { transform: 'scale(2.5)', opacity: '0' },
+                        },
+                        fadeOut: {
+                            '0%': { opacity: '1', visibility: 'visible' },
+                            '100%': { opacity: '0', visibility: 'hidden' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Text Selection */
+        ::selection {
+            background: #0f766e;
+            color: white;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f9fafb;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0f766e;
+            border-radius: 10px;
+        }
+
+        /* Custom Cursor (hidden on mobile) */
+        @media (pointer: fine) {
+            #custom-cursor {
+                width: 8px;
+                height: 8px;
+                background-color: #0f766e;
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transition: transform 0.08s ease-out;
+                transform: translate(-50%, -50%);
+            }
+
+            body {
+                cursor: none;
+            }
+
+            a,
+            button,
+            input,
+            textarea,
+            [role="button"] {
+                cursor: none;
+            }
+
+            .cursor-hover #custom-cursor {
+                transform: translate(-50%, -50%) scale(2.5);
+                opacity: 0.5;
+            }
+        }
+
+        @media (pointer: coarse) {
+            #custom-cursor {
+                display: none;
+            }
+        }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-down {
+            opacity: 0;
+            transform: translateY(-40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-zoom {
+            opacity: 0;
+            transform: scale(1.1);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-active {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        /* Teal Gradient Top Border with Hover */
+        .card-gradient-border {
+            position: relative;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-top: 0;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card-gradient-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #0f766e, #06b6d4, #0f766e);
+            background-size: 200%;
+            transition: background-position 0.5s ease;
+        }
+
+        .card-gradient-border:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.15), 0 8px 10px -6px rgba(15, 118, 110, 0.1);
+        }
+
+        .card-gradient-border:hover::before {
+            background-position: 100% 0;
+        }
+
+        /* Loader Overlay */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-fade-out {
+            animation: fadeOut 0.8s ease-in-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-teal-700 selection:text-white">
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div
+            class="w-24 h-24 rounded-full bg-teal-gradient bg-200 animate-gradient-x p-1 flex items-center justify-center shadow-xl">
+            <div class="bg-white rounded-full w-full h-full flex items-center justify-center">
+                <span class="text-4xl font-black text-teal-700 tracking-wider">RM</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+
+    <!-- Floating Buttons (WhatsApp + Back to Top) -->
+    <div class="fixed bottom-6 right-6 flex flex-row items-center gap-4 z-40 transition-opacity duration-500"
+        x-data="{ show: false, showTop: false }"
+        x-init="setTimeout(() => show = true, 2000); window.addEventListener('scroll', () => { showTop = window.scrollY > 300 })"
+        :class="show ? 'opacity-100' : 'opacity-0 pointer-events-none'">
+
+        <!-- Back to Top -->
+        <div class="relative group">
+            <div class="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-md">
+                Back to Top
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 rotate-45 w-2 h-2 bg-gray-900"></div>
+            </div>
+            <button @click="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to Top" title="Back to Top"
+                class="w-14 h-14 rounded-full bg-white text-gray-600 shadow-xl border border-gray-100 flex items-center justify-center hover:bg-gray-50 hover:text-teal-700 transition-all duration-300 hover:scale-110 hover:shadow-2xl"
+                x-show="showTop" x-transition.opacity.duration.300ms>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="relative group">
+            <div
+                class="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-md">
+                Chat on WhatsApp
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 rotate-45 w-2 h-2 bg-gray-900">
+                </div>
+            </div>
+            <a href="https://wa.me/919471229859" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+                class="w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(37,211,102,0.6)]">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <header x-data="{ scrolled: false, mobileMenuOpen: false }" @scroll.window="scrolled = (window.pageYOffset > 20)"
+        class="fixed w-full top-0 z-50 transition-all duration-300 border-b border-transparent"
+        :class="scrolled ? 'bg-white shadow-md border-gray-100 py-3.5' : 'bg-transparent py-6'">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#hero" aria-label="Home" title="Home" class="flex items-center gap-3 group">
+                    <div
+                        class="w-11 h-11 rounded-full p-0.5 bg-teal-gradient bg-200 group-hover:bg-right transition-all duration-500 shadow-md flex items-center justify-center">
+                        <div
+                            class="w-full h-full bg-teal-700 rounded-full flex items-center justify-center text-white font-extrabold text-lg tracking-wider">
+                            RM
+                        </div>
+                    </div>
+                    <span
+                        class="font-extrabold text-xl tracking-tight text-gray-900 group-hover:text-teal-700 transition-colors">Rishu
+                        Kumar</span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8" id="desktop-nav">
+                    <a href="#services"
+                        class="nav-link relative text-sm font-medium text-gray-600 hover:text-teal-700 transition-colors py-1"
+                        data-section="services">Services</a>
+                    <a href="#education"
+                        class="nav-link relative text-sm font-medium text-gray-600 hover:text-teal-700 transition-colors py-1"
+                        data-section="education">Education</a>
+                    <a href="#experience"
+                        class="nav-link relative text-sm font-medium text-gray-600 hover:text-teal-700 transition-colors py-1"
+                        data-section="experience">Experience</a>
+                    <a href="#skills"
+                        class="nav-link relative text-sm font-medium text-gray-600 hover:text-teal-700 transition-colors py-1"
+                        data-section="skills">Skills</a>
+                    <a href="#about"
+                        class="nav-link relative text-sm font-medium text-gray-600 hover:text-teal-700 transition-colors py-1"
+                        data-section="about">About</a>
+                    <a href="#contact"
+                        class="nav-link relative text-sm font-medium text-gray-600 hover:text-teal-700 transition-colors py-1"
+                        data-section="contact">Contact</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#contact"
+                        class="inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-medium text-sm px-6 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
+                        <span>Hire Me</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Toggle Navigation Menu"
+                    title="Toggle Navigation Menu"
+                    class="md:hidden p-2 rounded-xl text-gray-700 hover:text-teal-700 hover:bg-gray-50 focus:outline-none transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6" x-show="!mobileMenuOpen"></i>
+                    <i data-lucide="x" class="w-6 h-6" x-show="mobileMenuOpen" x-cloak></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div x-show="mobileMenuOpen" x-cloak x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-4"
+            class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-xl py-4 px-6 flex flex-col gap-4">
+            <a href="#services" @click="mobileMenuOpen = false"
+                class="text-gray-800 hover:text-teal-700 font-medium py-1.5 flex items-center justify-between">
+                <span>Services</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#education" @click="mobileMenuOpen = false"
+                class="text-gray-800 hover:text-teal-700 font-medium py-1.5 flex items-center justify-between">
+                <span>Education</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#experience" @click="mobileMenuOpen = false"
+                class="text-gray-800 hover:text-teal-700 font-medium py-1.5 flex items-center justify-between">
+                <span>Experience</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#skills" @click="mobileMenuOpen = false"
+                class="text-gray-800 hover:text-teal-700 font-medium py-1.5 flex items-center justify-between">
+                <span>Skills</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#about" @click="mobileMenuOpen = false"
+                class="text-gray-800 hover:text-teal-700 font-medium py-1.5 flex items-center justify-between">
+                <span>About</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#contact" @click="mobileMenuOpen = false"
+                class="text-gray-800 hover:text-teal-700 font-medium py-1.5 flex items-center justify-between">
+                <span>Contact</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <div class="pt-2 border-t border-gray-100">
+                <a href="#contact" @click="mobileMenuOpen = false"
+                    class="flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-medium px-5 py-3 rounded-xl shadow-md w-full">
+                    <span>Hire Me</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="min-h-screen flex items-center pt-28 pb-16 bg-hero-gradient reveal-left">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Left Side -->
+            <div>
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-100 text-teal-700 text-sm font-semibold mb-6 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-[pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite] opacity-75"></span>
+                    Open to Opportunities
+                </div>
+                <h1
+                    class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 mb-6 tracking-tight leading-tight">
+                    Hi, I'm <br /><span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-teal-700 to-cyan-500 font-black">Rishu</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg font-normal">
+                    An independent and self-motivated MBA student specializing in Finance & Marketing. Seeking a
+                    challenging position to learn new skills, expand knowledge, and leverage learnings in a reputed
+                    organisation.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-12">
+                    <a href="#experience"
+                        class="px-7 py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-medium rounded-xl transition-all shadow-lg shadow-teal-700/20 hover:-translate-y-0.5">View
+                        My Work &rarr;</a>
+                    <a href="#contact"
+                        class="px-7 py-3.5 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 font-medium rounded-xl transition-all hover:-translate-y-0.5 shadow-sm">Get
+                        in touch</a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-6 border-t border-gray-100 pt-8">
+                    <div>
+                        <div class="text-4xl md:text-5xl font-black text-teal-700 mb-1"><span class="stat-counter"
+                                data-target="3" data-delay="0" data-suffix="+">0</span></div>
+                        <div class="text-xs text-gray-500 font-bold uppercase tracking-wider">Certifications</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl md:text-5xl font-black text-teal-700 mb-1"><span class="stat-counter"
+                                data-target="1" data-delay="200" data-suffix="">0</span></div>
+                        <div class="text-xs text-gray-500 font-bold uppercase tracking-wider">Internship</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl md:text-5xl font-black text-teal-700 mb-1"><span class="stat-counter"
+                                data-target="5" data-delay="400" data-suffix="+ yrs">0</span></div>
+                        <div class="text-xs text-gray-500 font-bold uppercase tracking-wider">Education Journey</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="relative flex justify-center md:justify-end mt-8 md:mt-0 reveal-scale">
+                <div class="relative">
+                    <div
+                        class="w-64 h-64 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] rounded-full p-2 bg-gradient-to-tr from-teal-700 to-cyan-400 shadow-2xl">
+                        <img src="Profile-image.jpeg" alt="Rishu Kumar Mishra"
+                            class="w-full h-full object-cover rounded-full border-4 border-white bg-white"
+                            onerror="this.onerror=null; this.outerHTML='<div class=\'w-full h-full rounded-full border-4 border-white flex items-center justify-center bg-white\'><span class=\'text-7xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-tr from-teal-700 to-cyan-400\'>RM</span></div>';">
+                    </div>
+
+                    <!-- Floating Badge -->
+                    <div
+                        class="absolute -bottom-6 -left-6 md:-left-12 bg-white px-5 py-4 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 animate-[bounce_3s_infinite]">
+                        <div class="bg-teal-50 p-2.5 rounded-xl text-teal-700">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wider mb-0.5">Status</p>
+                            <p class="text-sm font-black text-gray-900 whitespace-nowrap">Available for Internships</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: SERVICES -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal-up">
+                <p class="text-teal-700 text-sm font-bold uppercase tracking-wider mb-2">What I do</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Services</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="card-gradient-border p-8 reveal-up">
+                    <div
+                        class="w-14 h-14 bg-teal-50 rounded-xl flex items-center justify-center text-teal-700 mb-6 transition-transform hover:scale-110">
+                        <i data-lucide="indian-rupee" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Finance & Accounting</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Strong foundation in financial accounting, commerce, and financial analysis. MBA specialization
+                        in Finance with hands-on knowledge of budgeting, reporting, and data interpretation.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="card-gradient-border p-8 reveal-up delay-[100ms]">
+                    <div
+                        class="w-14 h-14 bg-teal-50 rounded-xl flex items-center justify-center text-teal-700 mb-6 transition-transform hover:scale-110">
+                        <i data-lucide="megaphone" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Marketing Management</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Practical experience in marketing management through internship at Akshat Roller Flour Mills.
+                        Skilled in market research, brand strategy, and consumer behavior analysis.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="card-gradient-border p-8 reveal-up delay-[200ms]">
+                    <div
+                        class="w-14 h-14 bg-teal-50 rounded-xl flex items-center justify-center text-teal-700 mb-6 transition-transform hover:scale-110">
+                        <i data-lucide="pie-chart" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Business Analytics</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Certified in Advanced Excel and Business Analytics using R from Infosys. Capable of transforming
+                        raw data into actionable business insights for strategic decision-making.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: EDUCATION -->
+    <section id="education" class="py-24 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal-up">
+                <p class="text-teal-700 text-sm font-bold uppercase tracking-wider mb-2">My Journey</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-up">
+                <!-- Entry 1 -->
+                <div class="card-gradient-border p-6 flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-all">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-teal-50 text-teal-700 text-xs font-bold rounded-full border border-teal-100 mb-3">2024 – 2026 (Pursuing)</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1 leading-snug">MBA (Finance & Marketing)</h3>
+                        <p class="text-teal-700 font-bold text-sm mb-3">CT Group of Institutions</p>
+                        <p class="text-gray-600 text-xs leading-relaxed line-clamp-2 mb-6">
+                            Focusing on advanced financial strategy, corporate budgeting, and data-driven marketing management principles.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100">
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">Finance</span>
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">Marketing</span>
+                    </div>
+                </div>
+                
+                <!-- Entry 2 -->
+                <div class="card-gradient-border p-6 flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-all delay-[100ms]">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-full mb-3">2021 – 2024</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1 leading-snug">B.Com (Accounts)</h3>
+                        <p class="text-teal-700 font-bold text-sm mb-3">LNMU</p>
+                        <p class="text-gray-600 text-xs leading-relaxed line-clamp-2 mb-6">
+                            Comprehensive studies in financial accounting, auditing, auditing standards, and business regulatory frameworks.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100">
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">Accounting</span>
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">Commerce</span>
+                    </div>
+                </div>
+
+                <!-- Entry 3 -->
+                <div class="card-gradient-border p-6 flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-all delay-[200ms]">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-full mb-3">2019 – 2021</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1 leading-snug">Intermediate — Commerce</h3>
+                        <p class="text-teal-700 font-bold text-sm mb-3">BSEB Patna</p>
+                        <p class="text-gray-600 text-xs leading-relaxed line-clamp-2 mb-6">
+                            Built robust fundamentals in bookkeeping, business economics, and commercial calculations.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100">
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">Intermediate</span>
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">BSEB</span>
+                    </div>
+                </div>
+
+                <!-- Entry 4 -->
+                <div class="card-gradient-border p-6 flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-all delay-[300ms]">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-full mb-3">2019</span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-1 leading-snug">Matriculation</h3>
+                        <p class="text-teal-700 font-bold text-sm mb-3">BSEB Patna</p>
+                        <p class="text-gray-600 text-xs leading-relaxed line-clamp-2 mb-6">
+                            High school foundation with distinction across core mathematics, social sciences, and languages.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-4 border-t border-gray-100">
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">Matriculation</span>
+                        <span class="px-2.5 py-1 bg-gray-100 text-gray-700 text-[11px] font-semibold rounded">BSEB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: EXPERIENCE -->
+    <section id="experience" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal-up">
+                <p class="text-teal-700 text-sm font-bold uppercase tracking-wider mb-2">Experience</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Work Experience</h2>
+            </div>
+
+            <div class="card-gradient-border p-8 md:p-10 reveal-up bg-white">
+                <div class="flex flex-wrap justify-between items-start mb-4 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">Marketing Management Intern</h3>
+                        <p class="text-teal-700 font-bold mt-1 text-lg">Akshat Roller Flour Mills Pvt. Ltd.</p>
+                    </div>
+                    <span
+                        class="px-4 py-1.5 bg-teal-50 text-teal-700 text-xs font-bold rounded-full border border-teal-100">Internship
+                        — Marketing Management</span>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-8 mt-2">
+                    <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-md">Marketing</span>
+                    <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-md">Internship</span>
+                    <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-md">Management</span>
+                </div>
+                <ul class="space-y-4 text-base text-gray-600">
+                    <li class="flex items-start gap-3">
+                        <span class="text-teal-500 mt-1 flex-shrink-0"><i data-lucide="check-circle-2"
+                                class="w-5 h-5"></i></span>
+                        <span>Gained hands-on exposure to marketing management operations in a manufacturing and FMCG
+                            environment.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-teal-500 mt-1 flex-shrink-0"><i data-lucide="check-circle-2"
+                                class="w-5 h-5"></i></span>
+                        <span>Supported marketing strategies, brand positioning, and consumer outreach
+                            activities.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-teal-500 mt-1 flex-shrink-0"><i data-lucide="check-circle-2"
+                                class="w-5 h-5"></i></span>
+                        <span>Developed practical understanding of market dynamics, product promotion, and business
+                            operations.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: SKILLS & CERTIFICATIONS -->
+    <section id="skills" class="py-24 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal-up">
+                <p class="text-teal-700 text-sm font-bold uppercase tracking-wider mb-2">My Skills</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Skills & Certifications</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Left Column: Skills -->
+                <div class="reveal-left">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <i data-lucide="user-check" class="w-6 h-6 text-teal-700"></i> Personal Skills
+                    </h3>
+                    <div class="flex flex-wrap gap-3 mb-12">
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Teamwork</span>
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Adaptability</span>
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Problem-Solving</span>
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Time
+                            Management</span>
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Communication</span>
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Self-Motivated</span>
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Leadership</span>
+                        <span
+                            class="px-4 py-2 bg-teal-50 text-teal-700 font-bold text-sm rounded-xl border border-teal-100 shadow-sm hover:bg-teal-100 transition-colors">Quick
+                            Learner</span>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <i data-lucide="cpu" class="w-6 h-6 text-teal-700"></i> Technical Skills
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span
+                            class="px-4 py-2 bg-gray-100 text-gray-800 font-bold text-sm rounded-xl border border-gray-200 shadow-sm hover:bg-gray-200 transition-colors">MS
+                            Excel (Advanced)</span>
+                        <span
+                            class="px-4 py-2 bg-gray-100 text-gray-800 font-bold text-sm rounded-xl border border-gray-200 shadow-sm hover:bg-gray-200 transition-colors">MS
+                            PowerPoint</span>
+                        <span
+                            class="px-4 py-2 bg-gray-100 text-gray-800 font-bold text-sm rounded-xl border border-gray-200 shadow-sm hover:bg-gray-200 transition-colors">MS
+                            Word</span>
+                        <span
+                            class="px-4 py-2 bg-gray-100 text-gray-800 font-bold text-sm rounded-xl border border-gray-200 shadow-sm hover:bg-gray-200 transition-colors">Business
+                            Analytics (R)</span>
+                        <span
+                            class="px-4 py-2 bg-gray-100 text-gray-800 font-bold text-sm rounded-xl border border-gray-200 shadow-sm hover:bg-gray-200 transition-colors">Financial
+                            Accounting</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Certifications -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3 reveal-right">
+                        <i data-lucide="award" class="w-6 h-6 text-teal-700"></i> Certifications
+                    </h3>
+
+                    <!-- Cert 1 -->
+                    <div class="card-gradient-border p-6 flex items-start gap-5 reveal-right delay-[50ms] bg-white">
+                        <div
+                            class="mt-1 w-12 h-12 flex-shrink-0 bg-teal-50 rounded-xl flex items-center justify-center text-teal-700 shadow-sm">
+                            <i data-lucide="table"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-wrap justify-between items-start gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Advanced Excel Training</h4>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 uppercase tracking-wider rounded-md shadow-sm">
+                                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                    Verified
+                                </span>
+                            </div>
+                            <p class="text-sm font-semibold text-gray-700">Udemy</p>
+                            <p class="text-xs text-gray-500 mt-1 font-medium">Course: The Microsoft Excel Course</p>
+                        </div>
+                    </div>
+
+                    <!-- Cert 2 -->
+                    <div class="card-gradient-border p-6 flex items-start gap-5 reveal-right delay-[100ms] bg-white">
+                        <div
+                            class="mt-1 w-12 h-12 flex-shrink-0 bg-teal-50 rounded-xl flex items-center justify-center text-teal-700 shadow-sm">
+                            <i data-lucide="bar-chart"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-wrap justify-between items-start gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Business Analytics Using R</h4>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 uppercase tracking-wider rounded-md shadow-sm">
+                                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                    Verified
+                                </span>
+                            </div>
+                            <p class="text-sm font-semibold text-gray-700">Infosys</p>
+                            <p class="text-xs text-gray-500 mt-1 font-medium">Business Analytics & Data Modeling</p>
+                        </div>
+                    </div>
+
+                    <!-- Cert 3 -->
+                    <div class="card-gradient-border p-6 flex items-start gap-5 reveal-right delay-[150ms] bg-white">
+                        <div
+                            class="mt-1 w-12 h-12 flex-shrink-0 bg-teal-50 rounded-xl flex items-center justify-center text-teal-700 shadow-sm">
+                            <i data-lucide="file-check"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex flex-wrap justify-between items-start gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 text-lg">MS Excel, MS PowerPoint, MS Word</h4>
+                                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 uppercase tracking-wider rounded-md shadow-sm">
+                                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                    Verified
+                                </span>
+                            </div>
+                            <p class="text-sm font-semibold text-gray-700">Microsoft</p>
+                            <p class="text-xs text-gray-500 mt-1 font-medium">Office Productivity Tools</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: ABOUT -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal-up">
+                <p class="text-teal-700 text-sm font-bold uppercase tracking-wider mb-2">About me</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">A bit about who I am</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal-up">
+                <!-- Left: Circular profile photo -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div
+                        class="w-64 h-64 md:w-80 md:h-80 rounded-full p-2 bg-gradient-to-tr from-teal-700 to-cyan-400 shadow-2xl relative">
+                        <img src="Profile-image.jpeg" alt="Rishu Kumar Mishra"
+                            class="w-full h-full object-cover rounded-full border-4 border-white bg-white"
+                            onerror="this.onerror=null; this.outerHTML='<div class=\'w-full h-full rounded-full border-4 border-white flex items-center justify-center bg-white\'><span class=\'text-7xl font-black text-transparent bg-clip-text bg-gradient-to-tr from-teal-700 to-cyan-400\'>RM</span></div>';">
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        I'm Rishu Kumar Mishra, an MBA student specializing in Finance and Marketing at CT Group of
+                        Institutions. I'm passionate about financial analysis, marketing strategy, and using data to
+                        drive smart business decisions.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        I've gained real-world marketing experience through my internship at Akshat Roller Flour Mills
+                        and hold certifications in Advanced Excel and Business Analytics using R. I believe in
+                        continuous learning, adaptability, and solving problems with a structured, analytical mindset.
+                    </p>
+
+                    <div class="pt-6 border-t border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Stack & Tools</p>
+                        <div class="flex flex-wrap gap-3 mb-6">
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">MS Excel</span>
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">MS PowerPoint</span>
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">MS Word</span>
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">Business Analytics (R)</span>
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">Finance</span>
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">Marketing Management</span>
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">Hindi</span>
+                            <span class="px-5 py-2.5 bg-gray-50 border border-gray-200 text-gray-800 text-sm font-bold rounded-xl shadow-sm hover:bg-gray-100 transition-colors">English</span>
+                        </div>
+
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Languages</p>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-1.5 bg-teal-50 text-teal-800 font-bold text-xs rounded-lg border border-teal-100">Hindi
+                                (Native)</span>
+                            <span
+                                class="px-4 py-1.5 bg-teal-50 text-teal-800 font-bold text-xs rounded-lg border border-teal-100">English
+                                (Professional)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal-up">
+                <p class="text-teal-700 text-sm font-bold uppercase tracking-wider mb-2">Get in touch</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Let's connect</h2>
+                <p class="text-gray-600 max-w-2xl text-lg">
+                    I'm open to internships, entry-level finance and marketing roles, analytics projects, and MBA
+                    collaborations. Let's talk.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal-up">
+                <!-- Left Side: Info & Socials -->
+                <div class="lg:col-span-5 space-y-8 bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0 font-bold">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Email</p>
+                            <a href="mailto:rishukumarmishra0521@gmail.com" aria-label="Send Email" title="Send Email"
+                                class="text-base font-bold text-gray-900 hover:text-teal-700 transition-colors break-all">rishukumarmishra0521@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0 font-bold">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Phone</p>
+                            <a href="tel:+919471229859" aria-label="Call Phone" title="Call Phone"
+                                class="text-base font-bold text-gray-900 hover:text-teal-700 transition-colors">+91
+                                9471229859</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center flex-shrink-0 font-bold">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Location</p>
+                            <p class="text-base font-bold text-gray-900 leading-snug">Barauni, Begusarai, Bihar — 851112
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wide mb-4">Connect on Social Media
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="https://linkedin.com/in/rishukumarmishra" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn Profile" title="LinkedIn Profile"
+                                class="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center text-teal-700 hover:bg-[#0A66C2] hover:text-white transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2v-8.37H6.46M7.83 6.34A1.43 1.43 0 0 0 6.4 7.77a1.43 1.43 0 0 0 1.43 1.43 1.43 1.43 0 0 0 1.43-1.43A1.43 1.43 0 0 0 7.83 6.34Z" />
+                                </svg>
+                            </a>
+                            <a href="https://github.com/rishukumarmishra" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub Profile" title="GitHub Profile"
+                                class="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center text-teal-700 hover:bg-[#181717] hover:text-white transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+                                </svg>
+                            </a>
+                            <a href="https://wa.me/919471229859" target="_blank" rel="noopener noreferrer"
+                                aria-label="WhatsApp Contact" title="WhatsApp Contact"
+                                class="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center text-teal-700 hover:bg-[#25D366] hover:text-white transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Contact Form -->
+                <div class="lg:col-span-7 bg-white p-8 md:p-10 rounded-2xl border border-gray-100 shadow-sm" x-data="{
+                         formData: { name: '', email: '', subject: '', message: '' },
+                         submitted: false,
+                         handleSubmit() {
+                             if(this.formData.name && this.formData.email && this.formData.message) {
+                                 this.submitted = true;
+                                 this.formData = { name: '', email: '', subject: '', message: '' };
+                                 setTimeout(() => this.submitted = false, 5000);
+                             }
+                         }
+                     }">
+
+                    <!-- Success Alert -->
+                    <div x-show="submitted" x-cloak
+                        class="mb-6 p-4 bg-teal-50 border border-teal-200 rounded-xl text-teal-800 flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 flex-shrink-0"></i>
+                        <p class="text-sm font-medium">Thank you for your message! I will get back to you soon.</p>
+                    </div>
+
+                    <form @submit.prevent="handleSubmit" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-bold text-gray-700 mb-2">Name *</label>
+                                <input type="text" id="name" x-model="formData.name" required placeholder="John Doe"
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-bold text-gray-700 mb-2">Email *</label>
+                                <input type="email" id="email" x-model="formData.email" required
+                                    placeholder="john@example.com"
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-bold text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" x-model="formData.subject"
+                                placeholder="Internship Opportunity / Inquiry"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-transparent transition-all">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-gray-700 mb-2">Message *</label>
+                            <textarea id="message" rows="5" x-model="formData.message" required
+                                placeholder="Hello Rishu, I would like to discuss..."
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-transparent transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" aria-label="Send Message" title="Send Message"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-medium text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5">
+                            <span>Send Message &rarr;</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 bg-white border-t border-gray-100 text-center">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col items-center gap-6">
+            <p class="text-xs text-gray-400 font-semibold tracking-wide text-center">
+                © 2026 Shivam Kumar. All rights reserved. | Design by <a href="https://mjbytech.com" target="_blank"
+                    rel="noopener noreferrer" class="text-teal-700 hover:underline">Ashsih Kumar</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Init Lucide Icons
+            lucide.createIcons();
+
+            // Loader Fade Out (1.2s animation)
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    loader.classList.add('loader-fade-out');
+                    setTimeout(() => loader.style.display = 'none', 800);
+                }
+            }, 400);
+
+            // Scroll Reveal
+            const revealElements = document.querySelectorAll('.reveal-up, .reveal-down, .reveal-left, .reveal-right, .reveal-scale, .reveal-zoom');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Navbar Active Link Highlighting
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const currentId = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('data-section') === currentId) {
+                                link.classList.add('text-teal-700', 'font-bold');
+                                link.classList.remove('text-gray-600');
+                            } else {
+                                link.classList.remove('text-teal-700', 'font-bold');
+                                link.classList.add('text-gray-600');
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.25, rootMargin: "-10% 0px -70% 0px" });
+
+            sections.forEach(sec => sectionObserver.observe(sec));
+
+            // Stat Counters
+            const countUp = (el, target, duration, delay, suffix) => {
+                setTimeout(() => {
+                    let startTime = null;
+                    const step = (timestamp) => {
+                        if (!startTime) startTime = timestamp;
+                        const progress = Math.min((timestamp - startTime) / duration, 1);
+                        const ease = 1 - Math.pow(1 - progress, 4);
+                        el.textContent = Math.floor(ease * target) + suffix;
+                        if (progress < 1) requestAnimationFrame(step);
+                        else el.textContent = target + suffix;
+                    };
+                    requestAnimationFrame(step);
+                }, delay);
+            };
+
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const delay = parseInt(counter.getAttribute('data-delay'));
+                        const suffix = counter.getAttribute('data-suffix');
+                        countUp(counter, target, 2000, delay, suffix);
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.stat-counter').forEach(c => counterObserver.observe(c));
+
+            // Custom Cursor (Desktop only, 80ms lag)
+            const cursor = document.getElementById('custom-cursor');
+            if (cursor && matchMedia('(pointer: fine)').matches) {
+                let mouseX = window.innerWidth / 2;
+                let mouseY = window.innerHeight / 2;
+                let cursorX = mouseX;
+                let cursorY = mouseY;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                function animateCursor() {
+                    cursorX += (mouseX - cursorX) * 0.2;
+                    cursorY += (mouseY - cursorY) * 0.2;
+                    cursor.style.left = cursorX + 'px';
+                    cursor.style.top = cursorY + 'px';
+                    requestAnimationFrame(animateCursor);
+                }
+                requestAnimationFrame(animateCursor);
+
+                const interactables = document.querySelectorAll('a, button, input, textarea');
+                interactables.forEach(el => {
+                    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
